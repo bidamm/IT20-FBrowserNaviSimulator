@@ -25,11 +25,11 @@ GitHub
 Array-Based Stack
 Linear Search
 4. Application Features
-Visit: Allows users to enter a URL and add it to the browsing history.
-Back: Removes the current webpage and returns to the previous one.
+Visit: Allows users to enter a URL and PUSH it onto the browsing history.
+Back: POPs the current webpage from the Stack and returns to the previous one.
 Current Webpage: Shows the webpage currently on top of the Stack.
-Browsing History: Shows the webpages that have been visited.
-Search: Allows users to search for a webpage using a keyword.
+Browsing History: Shows the webpages currently stored in the Stack, from bottom to top.
+Search: Scans the Stack and shows FOUND or NOT FOUND.
 Input Validation: Shows warning messages when the user enters empty information or when the Stack is full.
 5. Data Structure Used
 Stack
@@ -41,9 +41,10 @@ A Stack follows the LIFO principle, which means Last In, First Out.
 We use the following operations:
 
 Operation	What it does
-PUSH	Adds a new webpage.
-POP	Removes the current webpage.
+PUSH	Adds a new webpage. Returns false if the Stack is full.
+POP	Removes the current webpage. Returns null if the Stack is empty.
 PEEK	Shows the current webpage without removing it.
+get(index)	Returns the webpage at that position. Index 0 is the bottom and the last index is the top.
 isEmpty	Checks if the Stack is empty.
 isFull	Checks if the Stack is full.
 size	Counts the webpages in the Stack.
@@ -54,35 +55,38 @@ The Stack can store up to 100 webpages.
 
 We use Linear Search to find webpages in the browsing records.
 
-The program checks each stored webpage one by one until it finds a match.
+The program checks each webpage stored in the Stack, one by one, until it finds a match. It does not search the text shown on screen.
 
 The search is not case-sensitive, so users can type uppercase or lowercase letters.
 
 The program displays:
 
-FOUND if a matching webpage exists.
+FOUND if a matching webpage exists, including its position in the history.
 NOT FOUND if there is no matching webpage.
+
+A page removed by Back is no longer in the Stack, so Search can no longer find it.
 7. Project Files
 File Name	Description
 BrowserHistoryStack.java	Contains our Stack implementation.
 BrowserSearch.java	Contains our Linear Search code.
-BrowserSim21.java	Contains the main application and GUI.
+BrowserSimGUI.java	Contains the main application and GUI.
+BrowserSimGUI.form	NetBeans form layout for the GUI.
 8. How to Run the Project
 Download or clone the project from GitHub.
 Open NetBeans IDE.
 Click File, then Open Project.
 Select the downloaded project.
 Make sure all Java files are included.
-Build and run BrowserSim21.java.
+Build and run BrowserSimGUI.java.
 9. How to Use the Application
 Open the Browser Navigation Simulator.
 Enter a website URL.
 Click Visit to add the webpage.
-Click Back to return to the previous webpage.
+Click Back to POP the current webpage from the Stack and return to the previous one.
 Check the Current Webpage section to see the active page.
-Check Browsing History to see visited webpages.
+Check Browsing History to see what is currently in the Stack.
 Enter a keyword in the search field.
-Click Search to find the webpage.
+Click Search (or press Enter) to scan the Stack. The result shows FOUND or NOT FOUND.
 10. Team Responsibilities
 
 Member 1: Jefferson Toribio
@@ -112,6 +116,7 @@ The application only simulates browser navigation.
 It does not open or connect to actual websites.
 Browsing records are stored temporarily.
 The Stack can only hold 100 webpages.
+The first page cannot be popped. Back does nothing to that page, because there is no previous webpage under it.
 There is no forward navigation.
 Browsing history disappears when the program is closed.
 13. Conclusion
