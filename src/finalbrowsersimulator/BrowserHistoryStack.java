@@ -4,10 +4,10 @@
  */
 package finalbrowsersimulator;
 
-
 /**
  * Manually implemented array-based stack for browser navigation.
  * Last webpage visited is always on top (LIFO: Last In, First Out).
+ * Index 0 is the bottom of the stack. The highest index is the top.
  */
 public class BrowserHistoryStack {
 
@@ -21,14 +21,17 @@ public class BrowserHistoryStack {
         this.top = -1;
     }
 
-    public void push(String url) {
+    // PUSH: store a page on top. Returns false when the stack is already full.
+    public boolean push(String url) {
         if (isFull()) {
-            return;
+            return false;
         }
         top++;
         pages[top] = url;
+        return true;
     }
 
+    // POP: remove the top page and return it. Returns null when the stack is empty.
     public String pop() {
         if (isEmpty()) {
             return null;
@@ -39,6 +42,7 @@ public class BrowserHistoryStack {
         return url;
     }
 
+    // PEEK: read the top page without removing it. Returns null when the stack is empty.
     public String peek() {
         if (isEmpty()) {
             return null;
@@ -56,5 +60,17 @@ public class BrowserHistoryStack {
 
     public int size() {
         return top + 1;
+    }
+
+    // Index 0 is the bottom. size() - 1 is the top. Returns null when index is outside 0..top.
+    public String get(int index) {
+        if (index < 0 || index > top) {
+            return null;
+        }
+        return pages[index];
+    }
+
+    public int capacity() {
+        return capacity;
     }
 }
