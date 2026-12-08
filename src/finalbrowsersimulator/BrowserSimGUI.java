@@ -8,30 +8,21 @@ package finalbrowsersimulator;
  *
  * @author USER
  */
-  
-
-    public class BrowserSimGUI extends javax.swing.JFrame {
-    
-    
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(BrowserSimGUI.class.getName());
+public class BrowserSimGUI extends javax.swing.JFrame {
 
     private static final int MAX_PAGES = 100;
     private BrowserHistoryStack navStack;
     private BrowserSearch browserSearch;
-    private String[] visitedPages;
-    private int visitedCount;
 
     /**
-     * z
-     * Creates new form BrowserSim2
+     * Creates new form BrowserSimGUI
      */
     public BrowserSimGUI() {
         initComponents();
         navStack = new BrowserHistoryStack(MAX_PAGES);
         browserSearch = new BrowserSearch();
-        visitedPages = new String[MAX_PAGES];
-        visitedCount = 0;
+        setLocationRelativeTo(null);
+        refreshDisplay();
     }
 
     /**
@@ -42,50 +33,49 @@ package finalbrowsersimulator;
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTextArea2 = new javax.swing.JTextArea();
-        jRadioButtonMenuItem1 = new javax.swing.JRadioButtonMenuItem();
-        jScrollPane3 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
         lblTitle = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         txtURL = new javax.swing.JTextField();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
+        btnVisit = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
+        lblSearch = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        lblSearchResult = new javax.swing.JLabel();
         lblCurrent = new javax.swing.JLabel();
-        scrollPane1 = new java.awt.ScrollPane();
         jScrollPane2 = new javax.swing.JScrollPane();
         txtCurrentPage = new javax.swing.JTextArea();
         lblHistory = new javax.swing.JLabel();
-        scrollPane2 = new java.awt.ScrollPane();
         jScrollPane4 = new javax.swing.JScrollPane();
         txtHistory = new javax.swing.JTextArea();
-
-        jTextArea2.setColumns(20);
-        jTextArea2.setRows(5);
-        jScrollPane1.setViewportView(jTextArea2);
-
-        jRadioButtonMenuItem1.setSelected(true);
-        jRadioButtonMenuItem1.setText("jRadioButtonMenuItem1");
-
-        jTextArea1.setColumns(20);
-        jTextArea1.setRows(5);
-        jScrollPane3.setViewportView(jTextArea1);
+        lblStatus = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Browser Navigation Simulator");
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         lblTitle.setText("BROWSER NAVIGATION SIMULATOR");
 
-        jLabel1.setText("Enter Url:");
+        jLabel1.setText("Enter URL:");
 
+        txtURL.setColumns(20);
         txtURL.addActionListener(this::txtURLActionPerformed);
 
-        jButton1.setText("Visit");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        btnVisit.setText("Visit");
+        btnVisit.addActionListener(this::btnVisitActionPerformed);
 
-        jButton2.setText("Back");
-        jButton2.addActionListener(this::jButton2ActionPerformed);
+        btnBack.setText("Back");
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
+        lblSearch.setText("Search:");
+
+        txtSearch.setColumns(20);
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
+
+        btnSearch.setText("Search");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        lblSearchResult.setText("Search Result: -");
 
         lblCurrent.setText("Current Webpage:");
 
@@ -99,9 +89,7 @@ package finalbrowsersimulator;
         txtCurrentPage.setWrapStyleWord(true);
         jScrollPane2.setViewportView(txtCurrentPage);
 
-        scrollPane1.add(jScrollPane2);
-
-        lblHistory.setText("Browsing History:");
+        lblHistory.setText("Browsing History (Stack, bottom to top):");
 
         txtHistory.setEditable(false);
         txtHistory.setBackground(new java.awt.Color(153, 153, 153));
@@ -111,7 +99,7 @@ package finalbrowsersimulator;
         txtHistory.setWrapStyleWord(true);
         jScrollPane4.setViewportView(txtHistory);
 
-        scrollPane2.add(jScrollPane4);
+        lblStatus.setText("Stack size: 0 / 100");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -120,48 +108,62 @@ package finalbrowsersimulator;
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblCurrent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(scrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblHistory, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addComponent(scrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(0, 218, Short.MAX_VALUE)
-                                .addComponent(lblTitle))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 57, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(txtURL)))
-                        .addGap(35, 35, 35)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(lblTitle)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 112, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(15, 15, 15)))
+                        .addComponent(txtURL, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVisit, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(96, 96, 96))
+                    .addComponent(lblSearchResult, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblCurrent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblHistory, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addContainerGap()
                 .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtURL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2))
-                .addGap(28, 28, 28)
+                    .addComponent(btnVisit)
+                    .addComponent(btnBack))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
+                .addGap(12, 12, 12)
+                .addComponent(lblSearchResult)
+                .addGap(18, 18, 18)
                 .addComponent(lblCurrent)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addComponent(lblHistory)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(scrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(154, Short.MAX_VALUE))
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addComponent(lblStatus)
+                .addContainerGap())
         );
 
         pack();
@@ -171,15 +173,23 @@ package finalbrowsersimulator;
         visitPage();
     }//GEN-LAST:event_txtURLActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void btnVisitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisitActionPerformed
         visitPage();
+    }//GEN-LAST:event_btnVisitActionPerformed
 
-    }//GEN-LAST:event_jButton1ActionPerformed
-
-    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         goBack();
-    }//GEN-LAST:event_jButton2ActionPerformed
-     private void visitPage() {
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        searchVisitedPages(txtSearch.getText());
+    }//GEN-LAST:event_txtSearchActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        searchVisitedPages(txtSearch.getText());
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void visitPage() {
         String url = txtURL.getText().trim();
 
         if (url.length() == 0) {
@@ -191,26 +201,32 @@ package finalbrowsersimulator;
             return;
         }
 
-        if (navStack.isFull() || visitedCount >= MAX_PAGES) {
+        boolean stored = navStack.push(url);
+        if (stored == false) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Browsing history is full.",
+                    "Browsing history is full (100 pages)",
                     "Stack Full",
                     javax.swing.JOptionPane.WARNING_MESSAGE);
             return;
         }
 
-        navStack.push(url);
-        visitedPages[visitedCount] = url;
-        visitedCount++;
-
         txtURL.setText("");
-        updateCurrentPage();
-        updateHistoryDisplay();
+        refreshDisplay();
+        lblStatus.setText("PUSH: visited " + url + ". Stack size: " + navStack.size() + " / " + MAX_PAGES);
     }
 
     private void goBack() {
-        if (navStack.size() <= 1) {
+        if (navStack.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Browsing history is empty.",
+                    "Cannot Go Back",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        if (navStack.size() == 1) {
             javax.swing.JOptionPane.showMessageDialog(
                     this,
                     "No previous webpage to go back to.",
@@ -219,56 +235,34 @@ package finalbrowsersimulator;
             return;
         }
 
-        navStack.pop();
-        updateCurrentPage();
-        updateHistoryDisplay();
+        String removed = navStack.pop();
+        refreshDisplay();
+        lblStatus.setText("POP: removed " + removed + ". Stack size: " + navStack.size() + " / " + MAX_PAGES);
     }
 
-    private void updateCurrentPage() {
+    private void refreshDisplay() {
         String current = navStack.peek();
         if (current == null) {
             txtCurrentPage.setText("");
         } else {
             txtCurrentPage.setText(current);
         }
-    }
-
-    private void updateHistoryDisplay() {
-        if (visitedCount == 0) {
-            txtHistory.setText("");
-            return;
-        }
-
-        String current = navStack.peek();
-        int currentIndex = -1;
-        if (current != null) {
-            for (int i = visitedCount - 1; i >= 0; i--) {
-                if (visitedPages[i].equals(current)) {
-                    currentIndex = i;
-                    break;
-                }
-            }
-        }
 
         StringBuilder history = new StringBuilder();
-
-        for (int i = 0; i < visitedCount; i++) {
-            history.append((i + 1));
+        int count = navStack.size();
+        for (int i = 0; i < count; i++) {
+            history.append(i + 1);
             history.append(". ");
-            history.append(visitedPages[i]);
-            if (i == currentIndex) {
-                history.append("  <-- Current");
+            history.append(navStack.get(i));
+            if (i == count - 1) {
+                history.append("  <-- Current (TOP)");
             }
             history.append("\n");
         }
-
         txtHistory.setText(history.toString());
+        lblSearchResult.setText("Search Result: -");
     }
 
-    /**
-     * Call this after you add a search text field to the form. Example:
-     * searchVisitedPages(txtSearch.getText());
-     */
     private void searchVisitedPages(String keyword) {
         if (keyword == null || keyword.trim().length() == 0) {
             javax.swing.JOptionPane.showMessageDialog(
@@ -279,21 +273,14 @@ package finalbrowsersimulator;
             return;
         }
 
-        int index = browserSearch.linearSearch(visitedPages, visitedCount, keyword);
+        String key = keyword.trim();
+        int index = browserSearch.linearSearch(navStack, key);
 
         if (index == -1) {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Not Found",
-                    "Search Result",
-                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            lblSearchResult.setText("Search Result: NOT FOUND (\"" + key + "\")");
         } else {
-            javax.swing.JOptionPane.showMessageDialog(
-                    this,
-                    "Found\nWebpage: " + visitedPages[index]
-                    + "\nPosition: " + (index + 1),
-                    "Search Result",
-                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            lblSearchResult.setText("Search Result: FOUND - " + navStack.get(index)
+                    + "  (position " + (index + 1) + " in history)");
         }
     }
 
@@ -304,7 +291,7 @@ package finalbrowsersimulator;
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -314,31 +301,30 @@ package finalbrowsersimulator;
                 }
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
+            // Nimbus is optional. Keep the default look and feel when it is unavailable.
         }
         //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new BrowserSimGUI().setVisible(true));
     }
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnVisit;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JRadioButtonMenuItem jRadioButtonMenuItem1;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JTextArea jTextArea1;
-    private javax.swing.JTextArea jTextArea2;
     private javax.swing.JLabel lblCurrent;
     private javax.swing.JLabel lblHistory;
+    private javax.swing.JLabel lblSearch;
+    private javax.swing.JLabel lblSearchResult;
+    private javax.swing.JLabel lblStatus;
     private javax.swing.JLabel lblTitle;
-    private java.awt.ScrollPane scrollPane1;
-    private java.awt.ScrollPane scrollPane2;
     private javax.swing.JTextArea txtCurrentPage;
     private javax.swing.JTextArea txtHistory;
+    private javax.swing.JTextField txtSearch;
     private javax.swing.JTextField txtURL;
     // End of variables declaration//GEN-END:variables
 }
