@@ -4,14 +4,14 @@
  */
 package finalbrowsersimulator;
 
-
 /**
- * Manual linear search through visited webpage records.
+ * Manual linear search through the pages stored in the browser stack.
  * Does not use Java Collections or built-in array search methods.
  */
 public class BrowserSearch {
-    public int linearSearch(String[] pages, int count, String keyword) {
-        if (pages == null || keyword == null) {
+
+    public int linearSearch(BrowserHistoryStack stack, String keyword) {
+        if (stack == null || keyword == null) {
             return -1;
         }
 
@@ -20,8 +20,9 @@ public class BrowserSearch {
             return -1;
         }
 
-        for (int i = 0; i < count; i++) {
-            if (pages[i] != null && containsIgnoreCase(pages[i], key)) {
+        for (int i = 0; i < stack.size(); i++) {
+            String page = stack.get(i);
+            if (page != null && containsIgnoreCase(page, key)) {
                 return i;
             }
         }
