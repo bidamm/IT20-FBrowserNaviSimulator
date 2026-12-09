@@ -13,6 +13,7 @@ public class BrowserSimGUI extends javax.swing.JFrame {
     private static final int MAX_PAGES = 100;
     private BrowserHistoryStack navStack;
     private BrowserSearch browserSearch;
+    private BrowserSort browserSort;
 
     /**
      * Creates new form BrowserSimGUI
@@ -21,6 +22,7 @@ public class BrowserSimGUI extends javax.swing.JFrame {
         initComponents();
         navStack = new BrowserHistoryStack(MAX_PAGES);
         browserSearch = new BrowserSearch();
+        browserSort = new BrowserSort();
         setLocationRelativeTo(null);
         refreshDisplay();
     }
@@ -41,6 +43,7 @@ public class BrowserSimGUI extends javax.swing.JFrame {
         lblSearch = new javax.swing.JLabel();
         txtSearch = new javax.swing.JTextField();
         btnSearch = new javax.swing.JButton();
+        btnSort = new javax.swing.JButton();
         lblSearchResult = new javax.swing.JLabel();
         lblCurrent = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -74,6 +77,9 @@ public class BrowserSimGUI extends javax.swing.JFrame {
 
         btnSearch.setText("Search");
         btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        btnSort.setText("Sort A-Z");
+        btnSort.addActionListener(this::btnSortActionPerformed);
 
         lblSearchResult.setText("Search Result: -");
 
@@ -126,7 +132,8 @@ public class BrowserSimGUI extends javax.swing.JFrame {
                         .addComponent(txtSearch, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(96, 96, 96))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSort, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(lblSearchResult, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(lblCurrent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -150,7 +157,8 @@ public class BrowserSimGUI extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSearch))
+                    .addComponent(btnSearch)
+                    .addComponent(btnSort))
                 .addGap(12, 12, 12)
                 .addComponent(lblSearchResult)
                 .addGap(18, 18, 18)
@@ -188,6 +196,10 @@ public class BrowserSimGUI extends javax.swing.JFrame {
     private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
         searchVisitedPages(txtSearch.getText());
     }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSortActionPerformed
+        sortHistory();
+    }//GEN-LAST:event_btnSortActionPerformed
 
     private void visitPage() {
         String url = txtURL.getText().trim();
@@ -284,6 +296,41 @@ public class BrowserSimGUI extends javax.swing.JFrame {
         }
     }
 
+    private void sortHistory() {
+        if (navStack.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    "Browsing history is empty.",
+                    "Empty History",
+                    javax.swing.JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        String[] sortedPages = browserSort.insertionSort(navStack);
+        StringBuilder sortedHistory = new StringBuilder();
+        for (int i = 0; i < sortedPages.length; i++) {
+            sortedHistory.append(i + 1);
+            sortedHistory.append(". ");
+            sortedHistory.append(sortedPages[i]);
+            sortedHistory.append("\n");
+        }
+
+        javax.swing.JTextArea sortedText = new javax.swing.JTextArea(sortedHistory.toString());
+        sortedText.setEditable(false);
+        sortedText.setLineWrap(true);
+        sortedText.setWrapStyleWord(true);
+        javax.swing.JScrollPane sortedScrollPane = new javax.swing.JScrollPane(sortedText);
+
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                sortedScrollPane,
+                "Browsing History Sorted A-Z (Insertion Sort)",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        lblStatus.setText("SORT: " + sortedPages.length
+                + " pages sorted A-Z (Insertion Sort). Stack unchanged: "
+                + navStack.size() + " / " + MAX_PAGES);
+    }
+
     /**
      * @param args the command line arguments
      */
@@ -312,6 +359,7 @@ public class BrowserSimGUI extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnBack;
     private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnSort;
     private javax.swing.JButton btnVisit;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane2;

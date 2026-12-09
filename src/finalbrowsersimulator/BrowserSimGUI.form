@@ -47,7 +47,8 @@
                       <Component id="txtSearch" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnSearch" min="-2" pref="90" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="96" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
+                      <Component id="btnSort" min="-2" pref="90" max="-2" attributes="0"/>
                   </Group>
                   <Component id="lblSearchResult" alignment="0" max="32767" attributes="0"/>
                   <Component id="lblCurrent" alignment="0" max="32767" attributes="0"/>
@@ -77,6 +78,7 @@
                   <Component id="lblSearch" alignment="3" min="-2" pref="23" max="-2" attributes="0"/>
                   <Component id="txtSearch" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnSearch" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="btnSort" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
               <Component id="lblSearchResult" min="-2" max="-2" attributes="0"/>
@@ -152,6 +154,14 @@
       </Properties>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSearchActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="btnSort">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Sort A-Z"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnSortActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="lblSearchResult">

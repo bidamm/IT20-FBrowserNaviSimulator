@@ -30,6 +30,7 @@ Back: POPs the current webpage from the Stack and returns to the previous one.
 Current Webpage: Shows the webpage currently on top of the Stack.
 Browsing History: Shows the webpages currently stored in the Stack, from bottom to top.
 Search: Scans the Stack and shows FOUND or NOT FOUND.
+Sort A-Z: Displays the browsing history in alphabetical order without changing the Stack.
 Input Validation: Shows warning messages when the user enters empty information or when the Stack is full.
 5. Data Structure Used
 Stack
@@ -65,20 +66,25 @@ FOUND if a matching webpage exists, including its position in the history.
 NOT FOUND if there is no matching webpage.
 
 A page removed by Back is no longer in the Stack, so Search can no longer find it.
-7. Project Files
+7. Sorting Algorithm
+
+Sort A-Z uses Insertion Sort to display the pages in alphabetical order. Insertion Sort fits small or nearly-sorted data. Its best case is O(n), and its worst case is O(n^2). The sort is stable and sorts a copy of the pages, so the Stack and its LIFO order remain unchanged.
+
+8. Project Files
 File Name	Description
 BrowserHistoryStack.java	Contains our Stack implementation.
 BrowserSearch.java	Contains our Linear Search code.
+BrowserSort.java	Contains our Insertion Sort code.
 BrowserSimGUI.java	Contains the main application and GUI.
 BrowserSimGUI.form	NetBeans form layout for the GUI.
-8. How to Run the Project
+9. How to Run the Project
 Download or clone the project from GitHub.
 Open NetBeans IDE.
 Click File, then Open Project.
 Select the downloaded project.
 Make sure all Java files are included.
 Build and run BrowserSimGUI.java.
-9. How to Use the Application
+10. How to Use the Application
 Open the Browser Navigation Simulator.
 Enter a website URL.
 Click Visit to add the webpage.
@@ -87,7 +93,8 @@ Check the Current Webpage section to see the active page.
 Check Browsing History to see what is currently in the Stack.
 Enter a keyword in the search field.
 Click Search (or press Enter) to scan the Stack. The result shows FOUND or NOT FOUND.
-10. Team Responsibilities
+Click Sort A-Z to display a sorted copy of the browsing history.
+11. Team Responsibilities
 
 Member 1: Jefferson Toribio
 
@@ -105,13 +112,13 @@ Contributed to the GitHub repository.
 
 Both members helped develop, test, and improve the project.
 
-11. GitHub Repository
+12. GitHub Repository
 
 Our project was developed together using GitHub. We used commits and pull requests to share our work and track our progress.
 
 Repository Link: https://github.com/bidamm/IT20-FBrowserNaviSimulator.git
 
-12. Limitations
+13. Limitations
 The application only simulates browser navigation.
 It does not open or connect to actual websites.
 Browsing records are stored temporarily.
@@ -119,7 +126,7 @@ The Stack can only hold 100 webpages.
 The first page cannot be popped. Back does nothing to that page, because there is no previous webpage under it.
 There is no forward navigation.
 Browsing history disappears when the program is closed.
-13. Conclusion
+14. Conclusion
 
 Through this project, we learned how to use a Stack and Linear Search in a Java application. We also gained experience in creating a GUI, connecting buttons to program operations, and working together using GitHub.
 
