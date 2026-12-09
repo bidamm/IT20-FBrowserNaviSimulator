@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package finalbrowsersimulator;
 
 /**
@@ -35,42 +31,3 @@ public class BrowserHistoryStack {
     public String pop() {
         if (isEmpty()) {
             return null;
-        }
-        String url = pages[top];
-        pages[top] = null;
-        top--;
-        return url;
-    }
-
-    // PEEK: read the top page without removing it. Returns null when the stack is empty.
-    public String peek() {
-        if (isEmpty()) {
-            return null;
-        }
-        return pages[top];
-    }
-
-    public boolean isEmpty() {
-        return top == -1;
-    }
-
-    public boolean isFull() {
-        return top == capacity - 1;
-    }
-
-    public int size() {
-        return top + 1;
-    }
-
-    // Index 0 is the bottom. size() - 1 is the top. Returns null when index is outside 0..top.
-    public String get(int index) {
-        if (index < 0 || index > top) {
-            return null;
-        }
-        return pages[index];
-    }
-
-    public int capacity() {
-        return capacity;
-    }
-}
