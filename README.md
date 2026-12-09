@@ -30,7 +30,7 @@ Back: POPs the current webpage from the Stack and returns to the previous one.
 Current Webpage: Shows the webpage currently on top of the Stack.
 Browsing History: Shows the webpages currently stored in the Stack, from bottom to top.
 Search: Scans the Stack and shows FOUND or NOT FOUND.
-Sort A-Z: Displays the browsing history in alphabetical order without changing the Stack.
+Sort A-Z: Sorts the browsing history in alphabetical order and updates the Stack.
 Input Validation: Shows warning messages when the user enters empty information or when the Stack is full.
 5. Data Structure Used
 Stack
@@ -68,7 +68,7 @@ NOT FOUND if there is no matching webpage.
 A page removed by Back is no longer in the Stack, so Search can no longer find it.
 7. Sorting Algorithm
 
-Sort A-Z uses Insertion Sort to display the pages in alphabetical order. Insertion Sort fits small or nearly-sorted data. Its best case is O(n), and its worst case is O(n^2). The sort is stable and sorts a copy of the pages, so the Stack and its LIFO order remain unchanged.
+Sort A-Z uses Insertion Sort to order the pages in the Stack alphabetically, from bottom to top. Insertion Sort fits small or nearly-sorted data. Its best case is O(n), and its worst case is O(n^2). The sort is stable. Sorting changes the stack order, so the alphabetically last page becomes the current page at the top.
 
 8. Project Files
 File Name	Description
@@ -93,7 +93,7 @@ Check the Current Webpage section to see the active page.
 Check Browsing History to see what is currently in the Stack.
 Enter a keyword in the search field.
 Click Search (or press Enter) to scan the Stack. The result shows FOUND or NOT FOUND.
-Click Sort A-Z to display a sorted copy of the browsing history.
+Click Sort A-Z to sort the browsing history in place; the history display and current webpage update to the new stack order.
 11. Team Responsibilities
 
 Member 1: Jefferson Toribio

@@ -30,7 +30,192 @@ public class BrowserSimGUI extends javax.swing.JFrame {
      */
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
-Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+
+        lblTitle = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        txtURL = new javax.swing.JTextField();
+        btnVisit = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
+        lblSearch = new javax.swing.JLabel();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        btnSort = new javax.swing.JButton();
+        lblSearchResult = new javax.swing.JLabel();
+        lblCurrent = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtCurrentPage = new javax.swing.JTextArea();
+        lblHistory = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        txtHistory = new javax.swing.JTextArea();
+        lblStatus = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Browser Navigation Simulator");
+        getContentPane().setBackground(new java.awt.Color(241, 245, 249));
+
+        lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblTitle.setText("BROWSER NAVIGATION SIMULATOR");
+        lblTitle.setForeground(new java.awt.Color(30, 58, 95));
+
+        jLabel1.setText("Enter URL:");
+        jLabel1.setForeground(new java.awt.Color(51, 65, 85));
+
+        txtURL.setColumns(20);
+        txtURL.setBackground(java.awt.Color.WHITE);
+        txtURL.setForeground(new java.awt.Color(30, 41, 59));
+        txtURL.addActionListener(this::txtURLActionPerformed);
+
+        btnVisit.setText("Visit");
+        btnVisit.setBackground(new java.awt.Color(13, 148, 136));
+        btnVisit.setForeground(java.awt.Color.WHITE);
+        btnVisit.setOpaque(true);
+        btnVisit.setFocusPainted(false);
+        btnVisit.addActionListener(this::btnVisitActionPerformed);
+
+        btnBack.setText("Back");
+        btnBack.setBackground(new java.awt.Color(71, 85, 105));
+        btnBack.setForeground(java.awt.Color.WHITE);
+        btnBack.setOpaque(true);
+        btnBack.setFocusPainted(false);
+        btnBack.addActionListener(this::btnBackActionPerformed);
+
+        lblSearch.setText("Search:");
+        lblSearch.setForeground(new java.awt.Color(51, 65, 85));
+
+        txtSearch.setColumns(20);
+        txtSearch.setBackground(java.awt.Color.WHITE);
+        txtSearch.setForeground(new java.awt.Color(30, 41, 59));
+        txtSearch.addActionListener(this::txtSearchActionPerformed);
+
+        btnSearch.setText("Search");
+        btnSearch.setBackground(new java.awt.Color(37, 99, 235));
+        btnSearch.setForeground(java.awt.Color.WHITE);
+        btnSearch.setOpaque(true);
+        btnSearch.setFocusPainted(false);
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        btnSort.setText("Sort A-Z");
+        btnSort.setBackground(new java.awt.Color(124, 58, 237));
+        btnSort.setForeground(java.awt.Color.WHITE);
+        btnSort.setOpaque(true);
+        btnSort.setFocusPainted(false);
+        btnSort.addActionListener(this::btnSortActionPerformed);
+
+        lblSearchResult.setText("Search Result: -");
+        lblSearchResult.setForeground(new java.awt.Color(15, 118, 110));
+
+        lblCurrent.setText("Current Webpage:");
+        lblCurrent.setForeground(new java.awt.Color(30, 58, 95));
+
+        txtCurrentPage.setEditable(false);
+        txtCurrentPage.setBackground(java.awt.Color.WHITE);
+        txtCurrentPage.setForeground(new java.awt.Color(30, 41, 59));
+        txtCurrentPage.setColumns(20);
+        txtCurrentPage.setLineWrap(true);
+        txtCurrentPage.setRows(3);
+        txtCurrentPage.setTabSize(40);
+        txtCurrentPage.setToolTipText("");
+        txtCurrentPage.setWrapStyleWord(true);
+        jScrollPane2.setViewportView(txtCurrentPage);
+
+        lblHistory.setText("Browsing History :");
+        lblHistory.setForeground(new java.awt.Color(30, 58, 95));
+
+        txtHistory.setEditable(false);
+        txtHistory.setBackground(java.awt.Color.WHITE);
+        txtHistory.setForeground(new java.awt.Color(30, 41, 59));
+        txtHistory.setColumns(50);
+        txtHistory.setLineWrap(true);
+        txtHistory.setRows(8);
+        txtHistory.setWrapStyleWord(true);
+        jScrollPane4.setViewportView(txtHistory);
+
+        lblStatus.setText(" 0 / 100");
+        lblStatus.setForeground(new java.awt.Color(71, 85, 105));
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(lblTitle)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtURL)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnVisit, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(lblSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txtSearch)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(btnSort, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblSearchResult, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(lblCurrent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane2)
+                    .addComponent(lblHistory, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane4)
+                    .addComponent(lblStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblTitle, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtURL, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnVisit)
+                    .addComponent(btnBack))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch)
+                    .addComponent(btnSort))
+                .addGap(12, 12, 12)
+                .addComponent(lblSearchResult)
+                .addGap(18, 18, 18)
+                .addComponent(lblCurrent)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(lblHistory)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 180, Short.MAX_VALUE)
+                .addGap(12, 12, 12)
+                .addComponent(lblStatus)
+                .addContainerGap())
+        );
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void txtURLActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtURLActionPerformed
+        visitPage();
+    }//GEN-LAST:event_txtURLActionPerformed
+
+    private void btnVisitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVisitActionPerformed
+        visitPage();
+    }//GEN-LAST:event_btnVisitActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        goBack();
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
         searchVisitedPages(txtSearch.getText());
     }//GEN-LAST:event_txtSearchActionPerformed
 
@@ -147,28 +332,10 @@ Performed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerf
             return;
         }
 
-        String[] sortedPages = browserSort.insertionSort(navStack);
-        StringBuilder sortedHistory = new StringBuilder();
-        for (int i = 0; i < sortedPages.length; i++) {
-            sortedHistory.append(i + 1);
-            sortedHistory.append(". ");
-            sortedHistory.append(sortedPages[i]);
-            sortedHistory.append("\n");
-        }
-
-        javax.swing.JTextArea sortedText = new javax.swing.JTextArea(sortedHistory.toString());
-        sortedText.setEditable(false);
-        sortedText.setLineWrap(true);
-        sortedText.setWrapStyleWord(true);
-        javax.swing.JScrollPane sortedScrollPane = new javax.swing.JScrollPane(sortedText);
-
-        javax.swing.JOptionPane.showMessageDialog(
-                this,
-                sortedScrollPane,
-                "Browsing History Sorted A-Z (Insertion Sort)",
-                javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        String[] sortedPages = browserSort.sortInPlace(navStack);
+        refreshDisplay();
         lblStatus.setText("SORT: " + sortedPages.length
-                + " pages sorted A-Z (Insertion Sort). Stack unchanged: "
+                + " pages sorted A-Z (Insertion Sort). Stack updated: "
                 + navStack.size() + " / " + MAX_PAGES);
     }
 
